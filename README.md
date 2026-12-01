@@ -42,7 +42,7 @@ This is the Next.js port of [Laravel CesiumJS 3D GIS Kit](https://github.com/zak
 Requirements: Node.js 22.12+ (required by pg-boss 12), PostgreSQL with PostGIS, Docker with Compose v2.
 
 ```bash
-git clone <your-fork-url> nextjs-cesiumjs-3d-gis-kit
+git clone https://github.com/zakialawi02/nextjs-cesiumjs-3d-gis-kit
 cd nextjs-cesiumjs-3d-gis-kit
 cp .env.example .env              # set DATABASE_URL
 npm install                       # also generates the Prisma client and copies Cesium assets
