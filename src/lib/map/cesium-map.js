@@ -262,10 +262,7 @@ class CesiumMapController {
         const storedQuality = localStorage.getItem("map_settings_quality");
 
         // Apply visual and performance settings
-        this.viewer.shadows = storedShadows;
-        this.viewer.terrainShadows = storedShadows
-            ? Cesium.ShadowMode.ENABLED
-            : Cesium.ShadowMode.DISABLED;
+        this._applyGlobeShadows(storedShadows);
         this.viewer.scene.globe.enableLighting = true;
         this.viewer.scene.globe.showAtmosphere = false;
         this.viewer.scene.globe.depthTestAgainstTerrain = storedDepthTest;
@@ -967,6 +964,26 @@ class CesiumMapController {
             this._disablePivotMode();
             this._startGeolocation();
         }
+    }
+
+    /**
+     * Toggle sun shadows for terrain and models, remembering the choice in localStorage.
+     */
+    toggleGlobeShadows() {
+        const isEnabled = !this.viewer.shadows;
+        this._applyGlobeShadows(isEnabled);
+        localStorage.setItem("map_settings_shadows", String(isEnabled));
+    }
+
+    _applyGlobeShadows(isEnabled) {
+        this.viewer.shadows = isEnabled;
+        this.viewer.terrainShadows = isEnabled
+            ? Cesium.ShadowMode.ENABLED
+            : Cesium.ShadowMode.DISABLED;
+        document
+            .getElementById("globeShadowsToggle")
+            ?.setAttribute("aria-pressed", String(isEnabled));
+        this.viewer.scene.requestRender();
     }
 
     /**
@@ -4971,6 +4988,9 @@ export function initMapPage() {
     });
     addManagedListener(document.getElementById("geolocationBtn"), "click", () => {
         mapController.toggleGeolocation();
+    });
+    addManagedListener(document.getElementById("globeShadowsToggle"), "click", () => {
+        mapController.toggleGlobeShadows();
     });
     addManagedListener(document.getElementById("depthTestToggle"), "click", () => {
         mapController.toggleDepthTestAgainstTerrain();
